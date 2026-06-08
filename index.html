@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Braz Administração | Soluções Corporativas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0a0f, #000000);
+            min-height: 100vh;
+            color: #e9d5ff;
+            scroll-behavior: smooth;
+        }
+
+        /* ========== HEADER GLASS + ROXO ========== */
+        .header {
+            background: rgba(20, 10, 35, 0.75);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(156, 70, 255, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #a855f7, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            text-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+        }
+
+        .logo span {
+            font-weight: 300;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #b77cff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            color: #d9c6ff;
+            transition: all 0.25s ease;
+            border-radius: 40px;
+            position: relative;
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0%;
+            height: 2.5px;
+            background: linear-gradient(90deg, #c084fc, #9333ea);
+            transition: 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .nav-btn:hover::before, .nav-btn.active::before {
+            width: 70%;
+        }
+
+        .nav-btn:hover {
+            color: white;
+            text-shadow: 0 0 8px #c084fc;
+        }
+
+        .nav-btn.active {
+            color: #ffffff;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(192, 132, 252, 0.4);
+        }
+
+        /* container principal */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 2rem 3rem;
+        }
+
+        /* páginas com animação */
+        .page {
+            display: none;
+            animation: fadeScaleSlide 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeScaleSlide {
+            0% {
+                opacity: 0;
+                transform: scale(0.96) translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* seção hero roxo/black */
+        .hero-section {
+            background: linear-gradient(125deg, #130b1fcc, #050108cc);
+            backdrop-filter: blur(6px);
+            border-radius: 48px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.7), 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #f0e6ff, #c084fc, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #cdb4ff;
+            max-width: 700px;
+        }
+
+        /* GRID DE BLOCOS DINÂMICOS (cards) */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* blocos elegantes com hover avançado e efeito vidro */
+        .card {
+            background: rgba(25, 15, 45, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            transition: all 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.6);
+            transform-style: preserve-3d;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: #c084fc;
+            box-shadow: 0 25px 40px -10px rgba(139, 92, 246, 0.5);
+            background: rgba(40, 20, 70, 0.85);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.6rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: #e9d5ff;
+        }
+
+        .card-content p {
+            color: #cbb9ff;
+            line-height: 1.4;
+            font-size: 0.95rem;
+        }
+
+        /* Botões dinâmicos roxo */
+        .dynamic-btn {
+            background: linear-gradient(95deg, #6d28d9, #a855f7, #8b5cf6);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            margin-top: 1.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 6px 14px rgba(107, 33, 168, 0.5);
+            width: 100%;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .dynamic-btn:hover {
+            transform: scale(0.97);
+            background: linear-gradient(95deg, #7c3aed, #c084fc);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.7);
+            letter-spacing: 0.8px;
+        }
+
+        /* ÁREA DE CONTATO — ADMIN, ESTÉTICA ROXO PROFUNDO */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            background: rgba(12, 6, 22, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 2.2rem;
+            border: 1px solid rgba(156, 70, 255, 0.5);
+            box-shadow: 0 25px 45px -15px black;
+        }
+
+        .contact-info {
+            flex: 1.2;
+            background: linear-gradient(145deg, #130c21, #08030f);
+            border-radius: 2.5rem;
+            padding: 2rem;
+            border-right: 2px solid #7e22ce40;
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #a855f7;
+            padding-left: 1rem;
+        }
+
+        .contact-details p {
+            margin: 1.2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.05rem;
+        }
+
+        .contact-details i.emoji {
+            font-size: 1.7rem;
+        }
+
+        .contact-form {
+            flex: 1.8;
+            padding: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: rgba(30, 15, 55, 0.7);
+            border: 1px solid #7c3aed80;
+            border-radius: 40px;
+            padding: 1rem 1.4rem;
+            font-size: 1rem;
+            color: #f0e6ff;
+            transition: 0.25s;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #c084fc;
+            box-shadow: 0 0 12px #a855f7;
+            background: rgba(45, 25, 80, 0.8);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+            border-radius: 28px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(100deg, #9333ea, #6d28d9);
+            border: none;
+            padding: 0.9rem 2rem;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.25s;
+            width: 100%;
+            box-shadow: 0 10px 20px rgba(109, 40, 217, 0.5);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+            letter-spacing: 0.5px;
+            background: linear-gradient(100deg, #a855f7, #7c3aed);
+        }
+
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.7rem;
+            border-radius: 50px;
+            text-align: center;
+            background: rgba(139, 92, 246, 0.2);
+            color: #e2c7ff;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+
+        /* toast customizado */
+        .dynamic-toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(30, 10, 60, 0.95);
+            backdrop-filter: blur(20px);
+            color: #f0e6ff;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            border: 1px solid #c084fc;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3.5rem;
+            padding: 1.5rem;
+            border-top: 1px solid #4c1d95;
+            font-size: 0.85rem;
+            color: #b794f4;
+        }
+
+        @media (max-width: 760px) {
+            .header {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .contact-wrapper {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+            .dynamic-toast {
+                white-space: normal;
+                width: 90%;
+                text-align: center;
+                font-size: 0.85rem;
+            }
+        }
+
+        .pulse-effect {
+            animation: btnPulse 0.5s ease-out;
+        }
+
+        @keyframes btnPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 12px rgba(168, 85, 247, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">BRAZ <span>ADMINISTRAÇÃO</span> ✦</div>
+    <div class="nav-links">
+        <button class="nav-btn active" data-page="home">🏠 HOME</button>
+        <button class="nav-btn" data-page="contact">📞 CONTATO ADM</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- PÁGINA HOME -->
+    <div id="home-page" class="page active-page">
+        <div class="hero-section">
+            <h1 class="hero-title">Braz Administração: Gestão com excelência</h1>
+            <p class="hero-desc">Soluções estratégicas, consultoria corporativa e inovação. Conheça nossos blocos de serviços e interaja com botões dinâmicos de alta performance.</p>
+        </div>
+        <div class="cards-grid" id="cards-container">
+            <!-- cards dinâmicos via JS (imagens online) -->
+        </div>
+    </div>
+
+    <!-- PÁGINA CONTATO (administração) -->
+    <div id="contact-page" class="page">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h2>📌 Setor Administrativo</h2>
+                <div class="contact-details">
+                    <p><span class="emoji">🏢</span> Braz Adm - Matriz Paulista</p>
+                    <p><span class="emoji">📞</span> +55 (11) 98432-7700</p>
+                    <p><span class="emoji">✉️</span> contato@brazadm.com.br</p>
+                    <p><span class="emoji">⏱️</span> Atendimento: Seg–Sex, 9h–18h</p>
+                </div>
+                <div style="margin-top: 2rem; background: rgba(109, 40, 217, 0.2); border-radius: 60px; padding: 1rem;">
+                    <p style="font-size:0.9rem">💼 Equipe pronta para atender sua empresa. Envie sua mensagem e responderemos em até 6h úteis.</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h2 style="margin-bottom: 1.5rem;">✍️ Fale com a Administração</h2>
+                <form id="admin-contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="E-mail corporativo" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="subject" placeholder="Assunto" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" placeholder="Sua mensagem para o time Braz Administração..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">🚀 Enviar mensagem</button>
+                    <div id="form-feedback" class="feedback-message" style="display: none;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    <p>© 2026 Braz Administração — Consultoria & Gestão. Inovação, ética e resultados.</p>
+</footer>
+
+<script>
+    // ---------- CARDS COM IMAGENS ONLINE (ESTÉTICA ROXO/PREto) ----------
+    const servicesData = [
+        {
+            title: "📊 Consultoria Estratégica",
+            description: "Planejamento empresarial, KPIs e otimização de processos. Elevamos sua gestão a outro patamar.",
+            imageUrl: "https://picsum.photos/id/20/450/280",   // notebook reunião
+            alt: "consultoria adm"
+        },
+        {
+            title: "💼 Gestão Financeira",
+            description: "Controladoria, fluxo de caixa e redução de custos. Soluções personalizadas para seu negócio.",
+            imageUrl: "https://picsum.photos/id/26/450/280",   // paisagem criativa
+            alt: "finanças corporativas"
+        },
+        {
+            title: "⚙️ Inovação & RH",
+            description: "People analytics, cultura organizacional e transformação digital aplicada ao capital humano.",
+            imageUrl: "https://picsum.photos/id/0/450/280",     // escritório moderno
+            alt: "recursos humanos"
+        },
+        {
+            title: "🚀 Braz Performance",
+            description: "Métodos ágeis, governança e resultados escaláveis. Acelere sua empresa com alta performance.",
+            imageUrl: "https://picsum.photos/id/91/450/280",     // neon criativo
+            alt: "performance executiva"
+        }
+    ];
+
+    // Renderizar blocos na Home
+    function renderCards() {
+        const container = document.getElementById('cards-container');
+        if (!container) return;
+        container.innerHTML = '';
+        servicesData.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <img class="card-img" src="${item.imageUrl}" alt="${item.alt}" loading="lazy">
+                <div class="card-content">
+                    <h3>${item.title}</h3>
+                    <p>${item.description}</p>
+                    <button class="dynamic-btn" data-card-idx="${idx}">🔮 Ativar Solução</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+        attachDynamicEvents();
+    }
+
+    // Função para garantir eventos dinâmicos nos botões (com efeito pulse + toast)
+    function attachDynamicEvents() {
+        const btns = document.querySelectorAll('.dynamic-btn');
+        btns.forEach(btn => {
+            // Remove eventos antigos para evitar duplicidade (clone e substitui)
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode?.replaceChild(newBtn, btn);
+            newBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                newBtn.classList.add('pulse-effect');
+                setTimeout(() => newBtn.classList.remove('pulse-effect'), 500);
+                const cardTitle = newBtn.closest('.card')?.querySelector('h3')?.innerText || 'Solução Braz';
+                showFloatingToast(`✨ ${cardTitle} ativado! Nossa equipe entrará em contato em breve.`);
+            });
+        });
+    }
+
+    // Toast elegante para feedback visual
+    let toastTimeout = null;
+    function showFloatingToast(message) {
+        let toastEl = document.querySelector('.dynamic-toast');
+        if (!toastEl) {
+            toastEl = document.createElement('div');
+            toastEl.className = 'dynamic-toast';
+            document.body.appendChild(toastEl);
+        }
+        toastEl.textContent = message;
+        toastEl.style.opacity = '1';
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toastEl.style.opacity = '0';
+        }, 2800);
+    }
+
+    // Navegação entre páginas (home / contato)
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const pages = {
+        home: document.getElementById('home-page'),
+        contact: document.getElementById('contact-page')
+    };
+
+    function switchToPage(pageId) {
+        Object.values(pages).forEach(p => {
+            if (p) p.classList.remove('active-page');
+        });
+        if (pages[pageId]) pages[pageId].classList.add('active-page');
+        navButtons.forEach(btn => {
+            const pg = btn.getAttribute('data-page');
+            if (pg === pageId) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        // Ao voltar para home, garantir que os botões dinâmicos estejam vinculados (caso tenha ocorrido alguma mudança)
+        if (pageId === 'home') {
+            attachDynamicEvents();
+        }
+    }
+
+    navButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-page');
+            if (target === 'home') switchToPage('home');
+            else if (target === 'contact') switchToPage('contact');
+        });
+    });
+
+    // ----- FORMULÁRIO DE CONTATO PARA ADMINISTRAÇÃO -----
+    const contactForm = document.getElementById('admin-contact-form');
+    const feedbackDiv = document.getElementById('form-feedback');
+
+    function showFormFeedback(msg, isError = false) {
+        if (feedbackDiv) {
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.innerHTML = msg;
+            feedbackDiv.style.color = isError ? '#ffbcbc' : '#d5ffcc';
+            feedbackDiv.style.border = `1px solid ${isError ? '#f472b6' : '#c084fc'}`;
+            setTimeout(() => {
+                if (feedbackDiv) feedbackDiv.style.opacity = '1';
+            }, 10);
+            setTimeout(() => {
+                if (feedbackDiv && !document.activeElement?.closest('form')) {
+                    // não esconder tão rápido se usuário estiver interagindo, mas manter por 4s
+                }
+            }, 100);
+        }
+    }
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name')?.value.trim();
+            const email = document.getElementById('email')?.value.trim();
+            const subject = document.getElementById('subject')?.value.trim();
+            const message = document.getElementById('message')?.value.trim();
+
+            if (!name || !email || !subject || !message) {
+                showFormFeedback('❌ Todos os campos são obrigatórios para contato com a administração.', true);
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                showFormFeedback('📧 E-mail inválido. Insira um endereço válido como contato@brazadm.com', true);
+                return;
+            }
+
+            // Simulação de envio para a ADM (registro console e feedback)
+            const formData = {
+                nome: name,
+                email: email,
+                assunto: subject,
+                mensagem: message,
+                dataHora: new Date().toLocaleString()
+            };
+            console.log('[BRAZ ADMIN] Nova mensagem recebida:', formData);
+
+            showFormFeedback('✅ Mensagem enviada com sucesso! Nossa equipe administrativa responderá em breve.', false);
+            contactForm.reset();
+
+            // Remover feedback após 5 segundos
+            setTimeout(() => {
+                if (feedbackDiv) {
+                    feedbackDiv.style.display = 'none';
+                }
+            }, 5000);
+        });
+    }
+
+    // Inicialização dos cards e eventos gerais
+    renderCards();
+
+    // Garantir que ao carregar a página, caso o usuário esteja na home, os cards mantenham interação
+    // e efeitos roxos nos botões.
+    window.addEventListener('load', () => {
+        attachDynamicEvents();
+        // Ajuste para formulário já ter estilo inicial
+        if (feedbackDiv) feedbackDiv.style.display = 'none';
+    });
+
+    // Prevenir falhas em transições: reatachar eventos sempre que a home for mostrada novamente
+    // e também caso algum botão seja clicado antes.
+    const observer = new MutationObserver(() => {
+        if (pages.home && pages.home.classList.contains('active-page')) {
+            attachDynamicEvents();
+        }
+    });
+    observer.observe(document.body, { childList: true, subtree: false });
+    
+    // estilização adicional: garante que o toast não fique com texto quebrado
+    const style = document.createElement('style');
+    style.textContent = `.dynamic-toast { max-width: 90vw; text-overflow: ellipsis; overflow: hidden; }`;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
